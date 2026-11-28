@@ -69,3 +69,18 @@ context, decision and consequences. Proposed decisions need your review.
 - **Status:** Accepted (project owner, 2026-11-28)
 - **Decision:** Phase 1 (read-only investigation) → Phase 2 (ZERO OS Lite, reversible) and the safety net →
   unlock gate (G1) → full custom ZERO OS (D-001). The long-term goal is unchanged.
+
+### D-011 — No firmware restoration or calibration-partition operation before verification
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** No download-mode connection, partition read/backup, firmware flash or restoration
+  until (1) the exact V1477 firmware is verified against the phone's build and (2) the written recovery
+  procedure is reviewed and approved.
+
+### D-012 — Diagnostic tool safety standard
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** Diagnostic tools may only use the commands in `docs/04-command-safety-register.md`.
+  The benchmark uses system apps only (deny list for personal/communication apps), `am kill` instead of
+  force-stop, and aborts on active calls or a locked screen. Messenger behaviour is measured passively
+  from process-exit evidence (ApplicationExitInfo, am_kill/killinfo events, force-stop caller lines).
+  An app being absent from memory is not treated as proof that itel killed it.
+- **Output:** organised as `zero_output/YYYY-MM-DD/HHMMSS_<type>_<label>/` with `manifest.txt`, plus `zero_output/index.csv`.

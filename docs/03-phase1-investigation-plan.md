@@ -8,7 +8,10 @@ unlock decision (later gate).
 - Only read commands. No setting, app, permission, partition or bootloader change.
 - Anything that *reboots* the phone or puts it in a special mode (fastboot, download mode) is
   listed separately and explained, and only happens after you say "go" for that step.
-- Raw outputs stay on your laptop. You send me the specific files I ask for.
+- Raw outputs stay on your laptop, organised as `zero_output\YYYY-MM-DD\HHMMSS_<type>_<label>\` with a
+  `manifest.txt` (phone state at the start) and a running `zero_output\index.csv`. You send me the specific files I ask for.
+- The exact commands each tool may run are listed in `docs/04-command-safety-register.md`.
+- No firmware restoration or calibration-partition operation until the firmware and recovery procedure are verified (D-011).
 
 **Long-term vision unchanged:** Phase 1 and ZERO OS Lite are the first steps toward the full
 custom ZERO OS for the A667L (D-001). Everything we measure here becomes the baseline that ZERO OS
@@ -41,10 +44,10 @@ has to beat.
 
 1. Restart the phone. Unlock it, wait **3 minutes** without touching it.
 2. `tools\windows\zero_collect_baseline.bat idle_after_boot`
-3. Send me: `getprop.txt`, `kernel.txt`, `cpuinfo.txt`, `cpufreq.txt`, `meminfo.txt`, `zram.txt`,
+3. Send me: `summary.txt`, `manifest.txt`, `getprop.txt`, `kernel.txt`, `cpuinfo.txt`, `cpufreq.txt`, `meminfo.txt`, `zram_swap.txt`,
    `psi.txt`, `storage.txt`, `io_queue.txt`, `cpusets.txt`, `ps.txt`, `dumpsys_meminfo.txt`,
-   `activity_settings.txt`, `device_config_am.txt`, `packages_system.txt`.
-   (No bug report needed from this run. Keep it on the laptop.)
+   `activity_settings.txt`, `device_config.txt`, `exit_info_systemui.txt`, `packages_system.txt`.
+   (Keep the bug report from this run on the laptop. Or skip it: `zero_collect_baseline.bat idle_after_boot nobugreport`.)
 
 **This answers:** real chip/platform name, kernel version & GKI status, CPU layout, how much RAM
 Android really gets, zram size/algorithm, swap type (confirms the memory extension is really off),
@@ -56,11 +59,14 @@ Do this on a day you have used the phone normally for several hours.
 
 1. `tools\windows\zero_audit_background.bat after_normal_use`
    → services, memory over 24 h, CPU, wakelocks, alarms, network per app, messenger kill evidence.
-2. Save any unfinished WhatsApp/Telegram messages. Plug in the charger. Then:
-   `tools\windows\zero_benchmark.bat stock_baseline_1 5`
+2. Unlock the phone and plug in the charger. Then:
+   `tools\windows\zero_benchmark.bat stock_1 5`
    → cold/warm launch times, app-switch survival (how many apps had to reload), memory pressure.
-   **What it does to the phone:** opens and closes test apps automatically for ~20–30 min. No settings change.
-3. Run the benchmark **two more times** on different days (`stock_baseline_2`, `_3`) so we get a reliable median.
+   **What it does to the phone:** opens and closes **system apps only** (Settings, Calculator, Contacts,
+   Files, Camera) for ~10–15 min and ends their background processes with `am kill` (not force-stop).
+   It never opens WhatsApp, Telegram, calls, SMS, clock or browser, and changes no settings.
+   It stops on its own if a call comes in or the phone locks. Full detail: `docs/04-command-safety-register.md`.
+3. Run the benchmark **two more times** on different days (`stock_2`, `stock_3`) so we get a reliable median.
 
 ## Session 3 — Freeze capture (whenever a freeze happens)
 

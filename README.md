@@ -15,6 +15,7 @@ and nothing has been flashed.
 | [docs/01-feasibility-study-and-roadmap.md](docs/01-feasibility-study-and-roadmap.md) | Phases 1–8: research, feasibility, architecture, environment, System UI, performance, roadmap, first tasks |
 | [docs/02-where-we-stand.md](docs/02-where-we-stand.md) | Short status briefing: conclusions, paths, limitations, expected problems |
 | [docs/03-phase1-investigation-plan.md](docs/03-phase1-investigation-plan.md) | Phase 1 read-only investigation plan (sessions, commands, deliverables) |
+| [docs/04-command-safety-register.md](docs/04-command-safety-register.md) | Every command the tools run, classified by effect |
 | [docs/decisions.md](docs/decisions.md) | Technical decision log |
 | [docs/project-log.md](docs/project-log.md) | Completed tasks, next tasks, open questions |
 
@@ -22,6 +23,7 @@ and nothing has been flashed.
 
 | Tool | Purpose |
 |---|---|
+| `tools/windows/_zero_common.bat` | Shared helper: connection check, organised timestamped output, manifest, index |
 | `tools/windows/zero_collect_baseline.bat` | Read-only device data collection (Windows, ADB) |
 | `tools/windows/zero_audit_background.bat` | Read-only audit of background services and messenger kills |
 | `tools/windows/zero_benchmark.bat` (+ `tools/device/zero_bench.sh`) | Launch-time and app-switch baseline benchmark (no setting changes) |
