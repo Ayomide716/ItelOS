@@ -18,7 +18,7 @@
 | T-03 | Run collection script right after a System UI ANR (Run B) | M1/M2 |
 | T-04 | ~~Screenshot Developer options → OEM unlocking row~~ ✅ toggle present, off | M4 prep |
 | T-05 | ~~Record exact build number and model~~ ✅ A667L, A667L-SQ373FGIJ-UGo-OP-240829V1477 | M1 |
-| T-08 | Check whether the itelOS memory extension (+2 GB) is on, and where it is in Settings (look only) | M2 |
+| T-08 | ~~Check memory extension~~ ✅ OFF (offers up to 4 GB+). H8 deprioritised | M2 |
 | T-09 | Keep a freeze diary; take a bug report from Developer options right after the next System UI ANR | M2 |
 | T-06 | Send Transsion a GPL kernel source request | M4 prep |
 | T-07 | (Claude) Analyse Run A/B data; fill the hardware table and baseline | M1/M2 |

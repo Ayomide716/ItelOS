@@ -81,3 +81,10 @@ Planned experiment (M2, owner's decision, fully reversible from Settings):
 2. Turn the extension **off**, reboot, and use the phone normally for 3–5 days. Keep the freeze diary.
 3. Compare ANR frequency and app-reload behaviour.
 Trade-off: with it off, fewer apps stay in the background (more reloads), but swap stays in RAM (zram) only.
+
+## Update (same day) — memory extension is OFF
+
+Owner reports the itelOS memory extension is **not enabled** (it offers sizes up to 4 GB+).
+H8 is therefore **deprioritised**: the freezes happen without flash-backed extra RAM. The "+2.00 GB"
+label on the My Phone screen seems to show what the feature *could* add, not what is active.
+Still to confirm with `/proc/swaps` (laptop) that no flash-backed swap is active.
