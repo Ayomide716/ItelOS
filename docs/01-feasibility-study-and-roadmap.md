@@ -445,7 +445,7 @@ stall. This is why "add more free RAM by killing apps" often doesn't fix it.
    adb shell dumpsys meminfo com.android.systemui
    ```
 5. **Perfetto trace while reproducing.** This gives the definitive answer. The config file
-   is in `tools/perfetto/zero_sysui.pbtxt` (added in M2). Record about 30 s while opening
+   is in `tools/perfetto/zero_sysui.pbtxt` (included in this repo). Record about 30 s while opening
    the shade, switching apps and returning home:
    ```bat
    adb push zero_sysui.pbtxt /data/local/tmp/
@@ -654,7 +654,7 @@ and review together.
 
 | ID | Milestone | Deliverables | Testing / exit criteria |
 |---|---|---|---|
-| **M0** | Project setup | This repo, docs, decision log, task tracker, collection script | ✅ Done in this commit (docs only) |
+| **M0** | Project setup | This repo, docs, decision log, task tracker, collection script, Perfetto config | ✅ Done (docs and scripts only; scripts not yet run on the device) |
 | **M1** | Device identification & baseline (read-only) | Filled-in hardware table (chipset, board, kernel, partitions, variant). Baseline dataset (§6.3). First ANR bugreports | All `[UNKNOWN]` items in §1.1 resolved. Baseline repeated ≥5× |
 | **M2** | System UI root-cause analysis | Perfetto config. Analysis report mapping evidence to H1–H7 | A root cause backed by trace evidence. Not a guess |
 | **M3** | **ZERO OS Lite** (no unlock) | Documented, reversible ADB debloat list. `device_config`/settings profile. Lightweight launcher choice. Restore script | Re-run the baseline suite. No broken calls/SMS/notifications. Every change reversible with `cmd package install-existing` |
