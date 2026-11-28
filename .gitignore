@@ -1,0 +1,7 @@
+# Device dumps contain personal data / IMEI - never commit
+zero_output/
+*.pftrace
+bugreport*.zip
+*.pac
+*.img
+firmware/
