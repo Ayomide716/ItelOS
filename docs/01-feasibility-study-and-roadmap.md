@@ -65,7 +65,7 @@ this roadmap is built around it.
 | Item | Value | Status |
 |---|---|---|
 | Marketing name | itel A50 | [VERIFIED] |
-| Model numbers | A667L; also **A667LP** listed as a variant. One aggregator lists alias A665L | [REPORTED] — we must confirm which one you have |
+| Model number | **A667L**, build `A667L-SQ373FGIJ-UGo-OP-240829V1477`, itelOS V14.0.1 | [VERIFIED on device] (F-001) |
 | SoC | Unisoc T603 | [VERIFIED] — consistent across GSMArena, Beebom, Kimovil, Mobiledokan |
 | CPU layout | Sources conflict: "2×A75 + 6×A55" vs "8×A55 (4×1.8 GHz + 4×1.2 GHz)" | [UNKNOWN] — read `/proc/cpuinfo` and cpufreq policies |
 | Process node | Sources conflict: 12 nm / 22 nm / 28 nm | [UNKNOWN] — does not matter much for us |
@@ -411,6 +411,7 @@ We will **test** each of these. None of them is assumed.
 | H4 | **Storage pressure** | Almost full eMMC → slow writes, fs GC, `fsync` stalls. SharedPreferences/DB writes on the main thread block | `df` shows <10–15 % free on `/data`. Long `fsync` in traces. ANR main thread in `SharedPreferencesImpl`, SQLite, or `fsync` |
 | H5 | **Graphics / driver stalls** | RenderThread waits on GPU fences. HWUI or SurfaceFlinger hiccups with the PowerVR driver. Blur/heavy effects | `dumpsys gfxinfo com.android.systemui` jank counts. Perfetto RenderThread blocked in `dequeueBuffer`/fence waits. SF missed frames |
 | H6 | **OEM SystemUI customisation** | Transsion additions (themes, overlays, extra panels) do heavy work on the main thread or leak memory | SystemUI PSS growing over hours (`dumpsys meminfo com.android.systemui` over time). Stack frames in non-AOSP packages |
+| H8 | **Flash-backed "memory extension"** (+2 GB itelOS virtual RAM) | Swap-in becomes an eMMC read under pressure → long stalls | `/proc/swaps` shows a file/partition swap or zram `backing_dev` is set. ANR main thread in `D` state with swap-in faults. See F-001 |
 | H7 | **Broadcast/service timeouts** | SystemUI receivers doing slow work. ANR type is "Broadcast of Intent" or "executing service", not input | ANR subject line in dropbox / `am_anr` event |
 
 **Likely outcome:** a combination. On 2 GB eMMC devices, H1 + H3 together is common. RAM

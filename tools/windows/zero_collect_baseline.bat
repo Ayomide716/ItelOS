@@ -49,7 +49,7 @@ adb shell "for p in /sys/devices/system/cpu/cpufreq/policy*; do echo $p; cat $p/
 echo [2/9] Memory, swap, zram, pressure
 adb shell cat /proc/meminfo > "%OUT%\meminfo.txt" 2>&1
 adb shell cat /proc/vmstat > "%OUT%\vmstat.txt" 2>&1
-adb shell "echo === swaps; cat /proc/swaps; for f in disksize comp_algorithm mm_stat io_stat max_comp_streams; do echo === zram0/$f; cat /sys/block/zram0/$f; done; echo === swappiness; cat /proc/sys/vm/swappiness; echo === lru_gen; ls /sys/kernel/mm/lru_gen; cat /sys/kernel/mm/lru_gen/enabled" > "%OUT%\zram.txt" 2>&1
+adb shell "echo === swaps; cat /proc/swaps; for f in disksize comp_algorithm mm_stat io_stat bd_stat backing_dev max_comp_streams; do echo === zram0/$f; cat /sys/block/zram0/$f; done; echo === swappiness; cat /proc/sys/vm/swappiness; echo === lru_gen; ls /sys/kernel/mm/lru_gen; cat /sys/kernel/mm/lru_gen/enabled" > "%OUT%\zram.txt" 2>&1
 adb shell "for r in memory io cpu; do echo === $r; cat /proc/pressure/$r; done" > "%OUT%\psi.txt" 2>&1
 
 echo [3/9] Storage and partitions
