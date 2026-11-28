@@ -13,6 +13,7 @@ and nothing has been flashed.
 | Document | Purpose |
 |---|---|
 | [docs/01-feasibility-study-and-roadmap.md](docs/01-feasibility-study-and-roadmap.md) | Phases 1–8: research, feasibility, architecture, environment, System UI, performance, roadmap, first tasks |
+| [docs/02-where-we-stand.md](docs/02-where-we-stand.md) | Short status briefing: conclusions, paths, limitations, expected problems |
 | [docs/decisions.md](docs/decisions.md) | Technical decision log |
 | [docs/project-log.md](docs/project-log.md) | Completed tasks, next tasks, open questions |
 
