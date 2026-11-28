@@ -7,6 +7,7 @@
 | 2026-11-28 | M0 | Repository set up; feasibility study & roadmap v0.1 (`docs/01-feasibility-study-and-roadmap.md`) |
 | 2026-11-28 | M0 | Decision log started (`docs/decisions.md`) |
 | 2026-11-28 | M1 | F-001: on-device screenshots analysed (`docs/findings/2026-11-28-on-device-screenshots.md`). Model A667L confirmed, build V1477, OEM unlocking toggle present, storage 32 % used, messaging apps seen killed, new hypothesis H8 (flash-backed memory extension) |
+| 2026-11-28 | M1 | Assessment accepted by owner. Phase 1 plan written (`docs/03-phase1-investigation-plan.md`). Added `zero_audit_background.bat` and `zero_benchmark.bat` + `tools/device/zero_bench.sh` (not yet run on device). Decisions D-008/9/10 recorded |
 | 2026-11-28 | M0 | Read-only collection script (`tools/windows/zero_collect_baseline.bat`) and Perfetto config (`tools/perfetto/zero_sysui.pbtxt`) written. **Not yet run on the device** |
 
 ## In progress / next (owner: you, unless noted)
@@ -21,6 +22,9 @@
 | T-08 | ~~Check memory extension~~ ✅ OFF (offers up to 4 GB+). H8 deprioritised | M2 |
 | T-09 | Keep a freeze diary; take a bug report from Developer options right after the next System UI ANR | M2 |
 | T-06 | Send Transsion a GPL kernel source request | M4 prep |
+| T-10 | Phone-only: screenshot itel background/auto-start/battery settings for WhatsApp & Telegram (look only) | Phase 1 / P3 |
+| T-11 | Overnight battery test (charge to 100 %, note % at night and morning) | Phase 1 / P4 |
+| T-12 | Laptop Sessions 0–4 per `docs/03-phase1-investigation-plan.md` | Phase 1 |
 | T-07 | (Claude) Analyse Run A/B data; fill the hardware table and baseline | M1/M2 |
 
 ## Open questions (unknowns)

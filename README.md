@@ -7,13 +7,14 @@ First target: **itel A50 (A667L), Unisoc T603, 2 GB RAM, Android 14 Go.**
 
 ## Status
 
-**Phase: M0 → M1 (feasibility complete, awaiting device data).** No code has run on the device,
+**Phase 1: read-only investigation (plan approved, waiting for the laptop session).** No code has run on the device,
 and nothing has been flashed.
 
 | Document | Purpose |
 |---|---|
 | [docs/01-feasibility-study-and-roadmap.md](docs/01-feasibility-study-and-roadmap.md) | Phases 1–8: research, feasibility, architecture, environment, System UI, performance, roadmap, first tasks |
 | [docs/02-where-we-stand.md](docs/02-where-we-stand.md) | Short status briefing: conclusions, paths, limitations, expected problems |
+| [docs/03-phase1-investigation-plan.md](docs/03-phase1-investigation-plan.md) | Phase 1 read-only investigation plan (sessions, commands, deliverables) |
 | [docs/decisions.md](docs/decisions.md) | Technical decision log |
 | [docs/project-log.md](docs/project-log.md) | Completed tasks, next tasks, open questions |
 
@@ -22,6 +23,8 @@ and nothing has been flashed.
 | Tool | Purpose |
 |---|---|
 | `tools/windows/zero_collect_baseline.bat` | Read-only device data collection (Windows, ADB) |
+| `tools/windows/zero_audit_background.bat` | Read-only audit of background services and messenger kills |
+| `tools/windows/zero_benchmark.bat` (+ `tools/device/zero_bench.sh`) | Launch-time and app-switch baseline benchmark (no setting changes) |
 | `tools/perfetto/zero_sysui.pbtxt` | Perfetto trace config for System UI responsiveness analysis |
 
 ## Safety rule

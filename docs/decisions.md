@@ -6,7 +6,7 @@ context, decision and consequences. Proposed decisions need your review.
 ---
 
 ### D-001 — Primary technical route: AOSP-built system image on stock vendor
-- **Status:** Proposed (needs review)
+- **Status:** Accepted as the long-term direction (2026-11-28), subject to gate G1 (D-002)
 - **Context:** No device tree, kernel source or custom recovery exists for the A667L. The
   device launched on Android 14, so Treble/GSI compatibility is required.
 - **Decision:** Build ZERO OS as a `system`/`system_ext`/`product` image from AOSP 14 source,
@@ -16,7 +16,7 @@ context, decision and consequences. Proposed decisions need your review.
   above the Treble line. **Depends on the bootloader unlocking (D-002).**
 
 ### D-002 — Bootloader unlock is a GO/NO-GO gate (G1, milestone M4)
-- **Status:** Proposed
+- **Status:** Accepted
 - **Context:** Unisoc phones need a vendor-signed unlock token. Public methods are reported to
   fail on several itel models. BootROM-exploit support for the T603 is unconfirmed.
 - **Decision:** Investigate read-only first. No unlock attempt until the safety net
@@ -51,3 +51,21 @@ context, decision and consequences. Proposed decisions need your review.
 - **Status:** Accepted
 - **Decision:** Bugreports, partition dumps and anything with an IMEI or personal data are never
   committed to the repository.
+
+### D-008 — Phase 1 is strictly read-only; approval protocol
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** Until the Phase 1 investigation is complete, nothing on the phone is modified. Any step
+  that reboots the phone or enters fastboot/download mode is explained (what, why, risk, way back)
+  and needs explicit approval. Every later modification is proposed in writing with purpose, risk
+  and undo before approval is requested.
+
+### D-009 — Notification-safe, non-aggressive memory policy
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** No aggressive process killing, no lowering of cached-app limits to "free RAM", no task
+  killers. Messaging/notifications, calls, SMS, data and multitasking stability take priority over
+  free-RAM numbers. Applies to ZERO OS Lite and the full ZERO OS.
+
+### D-010 — Sequence: ZERO OS Lite + safety net first, full ZERO OS remains the goal
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** Phase 1 (read-only investigation) → Phase 2 (ZERO OS Lite, reversible) and the safety net →
+  unlock gate (G1) → full custom ZERO OS (D-001). The long-term goal is unchanged.
