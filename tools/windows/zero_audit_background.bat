@@ -1,24 +1,25 @@
 @echo off
 REM ==========================================================================
-REM  ZERO OS - Phase 1 background services and messenger-exit audit   v0.3
+REM  ZERO OS - Phase 1 background services and messenger-exit audit   v0.4
 REM
-REM  SAFETY: READ-ONLY. Only dumpsys, "cmd appops get", "am get-standby-bucket",
-REM  pm list, cat of /proc and logcat -d. It does NOT change settings,
-REM  permissions, battery optimisation, app state or statistics. It does not
-REM  open, stop or kill any app.
+REM  SAFETY: READ-ONLY on the phone. Only dumpsys (read variants),
+REM  "cmd appops get", "am get-standby-bucket", pm list/path, cat of /proc and
+REM  logcat -d. Never changes settings, permissions, battery optimisation, app
+REM  state or statistics. Never opens, stops or kills any app.
 REM
-REM  Evidence used for WhatsApp/Telegram (safeguard 3):
-REM    * ApplicationExitInfo ("dumpsys activity exit-info"): Android's own
-REM      record of WHY each process ended (low memory, force-stop and by whom,
-REM      crash, ANR, freezer, ...), kept across reboots.
-REM    * Event log: am_kill (ActivityManager kill + reason), killinfo (lmkd),
-REM      am_proc_died / am_proc_start.
-REM    * "Force stopping ... from pid N" log lines: identify WHO requested a stop.
-REM  A messenger merely absent from memory is NOT treated as killed by itel.
+REM  Evidence for WhatsApp/Telegram, in order of strength:
+REM    1. ApplicationExitInfo (dumpsys activity exit-info): Android's stored
+REM       record of why each process ended (low memory, force-stop by whom,
+REM       crash, ANR, freezer, ...). Kept across reboots.
+REM    2. Event log: am_kill (ActivityManager kill + reason), killinfo (lmkd),
+REM       am_proc_died / am_proc_start.
+REM    3. "Force stopping ... from pid N" lines: who requested a stop.
+REM  An app merely absent from memory is NOT treated as killed by itel.
+REM  Where a source is unavailable, warnings.txt says so.
 REM
 REM  Usage:   zero_audit_background.bat <label>
-REM  Best:    after several hours of normal use, or right after messages arrived late.
-REM  Output:  zero_output\YYYY-MM-DD\HHMMSS_audit_<label>\   (personal data - do not publish)
+REM  Best:    after several hours of normal use, or right after late messages.
+REM  Output:  zero_output\YYYY-MM-DD\HHMMSS_audit_<label>\   send only share\
 REM ==========================================================================
 setlocal EnableExtensions
 set "LABEL=%~1"
@@ -48,18 +49,12 @@ echo [3/6] Package inventory (lists only)
 adb shell pm list packages -f -s -U > "%OUT%\packages_system.txt" 2>&1
 adb shell pm list packages -f -3 -U > "%OUT%\packages_user.txt" 2>&1
 adb shell pm list packages -d > "%OUT%\packages_disabled.txt" 2>&1
-adb shell "pm list packages | grep -iE 'transsion|itel|tecno|infinix|hios|xos|palm|athena|phoenix|carlcare|boomplay|ahagames|scooper|uxdetector|batterylab'" > "%OUT%\packages_oem_candidates.txt" 2>&1
+adb shell "pm list packages | grep -iE 'transsion|itel|tecno|infinix|hios|xos|palm|athena|phoenix|carlcare|boomplay|ahagames|scooper|uxdetector|batterylab' || echo NONE_MATCHED" > "%OUT%\packages_oem_candidates.txt" 2>&1
 
 echo [4/6] Messenger state (standby bucket, background permissions - read only)
 (for %%P in (com.whatsapp com.whatsapp.w4b org.telegram.messenger) do (
   echo ===== %%P
-  adb shell "pm path %%P >/dev/null 2>&1 && echo installed || echo not-installed"
-  adb shell am get-standby-bucket %%P
-  adb shell cmd appops get %%P RUN_IN_BACKGROUND
-  adb shell cmd appops get %%P RUN_ANY_IN_BACKGROUND
-  adb shell cmd appops get %%P WAKE_LOCK
-  adb shell "dumpsys package %%P | grep -E 'versionName|stopped=|enabled='"
-  adb shell "dumpsys activity processes %%P | grep -E 'ProcessRecord|curAdj|setAdj|procState'"
+  adb shell "if pm path %%P >/dev/null 2>&1; then echo installed; am get-standby-bucket %%P; cmd appops get %%P RUN_IN_BACKGROUND; cmd appops get %%P RUN_ANY_IN_BACKGROUND; cmd appops get %%P WAKE_LOCK; dumpsys package %%P | grep -E 'versionName|stopped=|enabled='; dumpsys activity processes %%P | grep -E 'ProcessRecord|curAdj|setAdj|procState' || echo no running process now - this alone does NOT mean it was killed; else echo not installed; fi"
 )) > "%OUT%\messenger_state.txt" 2>&1
 adb shell dumpsys deviceidle > "%OUT%\deviceidle.txt" 2>&1
 adb shell dumpsys usagestats > "%OUT%\usagestats.txt" 2>&1
@@ -67,18 +62,21 @@ adb shell dumpsys usagestats > "%OUT%\usagestats.txt" 2>&1
 echo [5/6] Process-exit evidence (why processes ended, and who asked)
 (for %%P in (com.whatsapp com.whatsapp.w4b org.telegram.messenger com.android.systemui) do (
   echo ===== %%P
-  adb shell dumpsys activity exit-info %%P
+  adb shell "if pm path %%P >/dev/null 2>&1; then dumpsys activity exit-info %%P; else echo not installed; fi"
 )) > "%OUT%\exit_info_messengers_systemui.txt" 2>&1
 adb shell dumpsys activity exit-info > "%OUT%\exit_info_all.txt" 2>&1
 adb logcat -d -b events > "%OUT%\events.txt" 2>&1
 adb logcat -d -b main,system,crash > "%OUT%\logcat_main_system.txt" 2>&1
-adb shell "logcat -d -b events | grep -E 'am_kill|am_proc_died|am_proc_start|killinfo|am_anr|am_low_memory|am_freeze|am_unfreeze'" > "%OUT%\events_kills_starts.txt" 2>&1
-adb shell "logcat -d -b main,system | grep -iE 'Force stopping|forceStopPackage|lowmemorykiller|lmkd|Killing |appDiedLocked'" > "%OUT%\logcat_stop_kill_lines.txt" 2>&1
+adb shell "logcat -d -b events | grep -E 'am_kill|am_proc_died|am_proc_start|killinfo|am_anr|am_low_memory|am_freeze|am_unfreeze' || echo NO_MATCHING_EVENTS - the event log may have rotated" > "%OUT%\kill_events.txt" 2>&1
+adb shell "logcat -d -b main,system | grep -iE 'Force stopping|forceStopPackage|lowmemorykiller|lmkd|Killing |appDiedLocked' || echo NO_MATCHING_LINES - the log may have rotated" > "%OUT%\stop_kill_lines.txt" 2>&1
 
 echo [6/6] Memory pressure at this moment
-adb shell "cat /proc/meminfo; echo; for r in memory io cpu; do echo === psi $r; cat /proc/pressure/$r; done; echo; cat /proc/swaps" > "%OUT%\pressure_now.txt" 2>&1
+adb shell "cat /proc/meminfo; echo; for r in memory io cpu; do echo === psi $r; if [ -r /proc/pressure/$r ]; then cat /proc/pressure/$r; else echo UNAVAILABLE; fi; done; echo; cat /proc/swaps 2>&1" > "%OUT%\pressure_now.txt" 2>&1
 
+call "%~dp0_zero_finish.bat" "%OUT%" manifest.txt procstats_24h.txt procstats_3h.txt meminfo.txt activity_services.txt activity_processes.txt activity_lru.txt ps.txt cpuinfo.txt power.txt alarms.txt jobscheduler.txt packages_system.txt packages_disabled.txt packages_oem_candidates.txt messenger_state.txt deviceidle.txt exit_info_messengers_systemui.txt exit_info_all.txt kill_events.txt stop_kill_lines.txt pressure_now.txt
 echo.
 echo Done: %OUT%
-echo This folder contains personal data (app list, usage). Share only what is requested.
+echo   Warnings:     %OUT%\warnings.txt
+echo   Send only:    %OUT%\share\   (redacted; contains package names, no messages/accounts)
+echo   Keep private: batterystats, netstats, usagestats, events and logcat files.
 endlocal

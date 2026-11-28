@@ -44,9 +44,7 @@ has to beat.
 
 1. Restart the phone. Unlock it, wait **3 minutes** without touching it.
 2. `tools\windows\zero_collect_baseline.bat idle_after_boot`
-3. Send me: `summary.txt`, `manifest.txt`, `getprop.txt`, `kernel.txt`, `cpuinfo.txt`, `cpufreq.txt`, `meminfo.txt`, `zram_swap.txt`,
-   `psi.txt`, `storage.txt`, `io_queue.txt`, `cpusets.txt`, `ps.txt`, `dumpsys_meminfo.txt`,
-   `activity_settings.txt`, `device_config.txt`, `exit_info_systemui.txt`, `packages_system.txt`.
+3. Send me the session's **`share\`** folder (redacted copies, including `summary.txt`, `capabilities.txt` and `warnings.txt`).
    (Keep the bug report from this run on the laptop. Or skip it: `zero_collect_baseline.bat idle_after_boot nobugreport`.)
 
 **This answers:** real chip/platform name, kernel version & GKI status, CPU layout, how much RAM
@@ -59,10 +57,10 @@ Do this on a day you have used the phone normally for several hours.
 
 1. `tools\windows\zero_audit_background.bat after_normal_use`
    → services, memory over 24 h, CPU, wakelocks, alarms, network per app, messenger kill evidence.
-2. Unlock the phone and plug in the charger. Then:
-   `tools\windows\zero_benchmark.bat stock_1 5`
+2. First check that state detection works on itelOS (opens nothing): `tools\windows\zero_benchmark.bat check`.
+   Then, with the phone unlocked, screen on and on charger: `tools\windows\zero_benchmark.bat stock_1 5`
    → cold/warm launch times, app-switch survival (how many apps had to reload), memory pressure.
-   **What it does to the phone:** opens and closes **system apps only** (Settings, Calculator, Contacts,
+   **What it does to the phone:** after a passing fail-closed pre-check and your Y/N, opens and closes **verified system apps only** (Settings, Calculator, Contacts,
    Files, Camera) for ~10–15 min and ends their background processes with `am kill` (not force-stop).
    It never opens WhatsApp, Telegram, calls, SMS, clock or browser, and changes no settings.
    It stops on its own if a call comes in or the phone locks. Full detail: `docs/04-command-safety-register.md`.

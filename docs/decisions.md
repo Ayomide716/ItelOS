@@ -84,3 +84,12 @@ context, decision and consequences. Proposed decisions need your review.
   from process-exit evidence (ApplicationExitInfo, am_kill/killinfo events, force-stop caller lines).
   An app being absent from memory is not treated as proof that itel killed it.
 - **Output:** organised as `zero_output/YYYY-MM-DD/HHMMSS_<type>_<label>/` with `manifest.txt`, plus `zero_output/index.csv`.
+
+### D-013 — Benchmark fails closed; honest launch labelling; protected exports
+- **Status:** Accepted (project owner, 2026-11-28)
+- **Decision:** The benchmark runs only if screen-awake, unlocked and no-SIM-call are each *positively*
+  confirmed before every launch. Unknown = abort. A check-only mode verifies detection on itelOS first.
+  Test apps must be verified system packages (`pm list packages -s`), not merely off the deny list; the
+  launcher, System UI and phone are protected. `am kill` launches are labelled RESTART (not true cold
+  starts). Exports go to a folder restricted to the owner's Windows account; only a redacted `share\`
+  subset is sent for analysis; missing interfaces are labelled, never shown as zero.

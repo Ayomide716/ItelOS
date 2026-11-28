@@ -23,6 +23,7 @@ and nothing has been flashed.
 
 | Tool | Purpose |
 |---|---|
+| `tools/windows/_zero_finish.bat` | Shared helper: warnings.txt and redacted share\ folder |
 | `tools/windows/_zero_common.bat` | Shared helper: connection check, organised timestamped output, manifest, index |
 | `tools/windows/zero_collect_baseline.bat` | Read-only device data collection (Windows, ADB) |
 | `tools/windows/zero_audit_background.bat` | Read-only audit of background services and messenger kills |
